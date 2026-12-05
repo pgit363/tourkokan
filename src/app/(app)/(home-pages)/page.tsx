@@ -1,9 +1,8 @@
 import DownloadSection from '@/components/brand/DownloadSection'
 import FeaturesSection from '@/components/brand/FeaturesSection'
-import HeroSection from '@/components/brand/HeroSection'
+import HeroCarousel from '@/components/brand/HeroCarousel'
 import HowItWorks from '@/components/brand/HowItWorks'
 import TestimonialsSection from '@/components/brand/TestimonialsSection'
-import VendorAcquireBanner from '@/components/brand/VendorAcquireBanner'
 import { Metadata } from 'next'
 
 export const metadata: Metadata = {
@@ -16,13 +15,8 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <main>
-      {/* Hero — Full screen app showcase */}
-      <HeroSection />
-
-      {/* Vendor acquisition — list your business (surfaced right after the hero) */}
-      <section id="for-businesses">
-        <VendorAcquireBanner />
-      </section>
+      {/* Hero carousel — discover Tourkokan, list your business, AI Trip Planner */}
+      <HeroCarousel />
 
       {/* Features — What the app offers */}
       <section id="features">

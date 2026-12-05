@@ -15,7 +15,8 @@ const HeroSection = () => {
   ]
 
   return (
-    <section className="relative min-h-screen overflow-hidden bg-gradient-to-br from-neutral-900 via-neutral-800 to-neutral-900">
+    // Slide 1 of HeroCarousel, which owns the <section>, the wave and the controls.
+    <div className="relative min-h-[calc(100svh-4.5rem)] w-full overflow-hidden bg-gradient-to-br from-neutral-900 via-neutral-800 to-neutral-900">
       {/* Background pattern */}
       <div className="absolute inset-0 opacity-10">
         <div
@@ -31,7 +32,7 @@ const HeroSection = () => {
       <div className="absolute top-1/4 -left-32 h-96 w-96 rounded-full bg-primary-500 opacity-20 blur-3xl" />
       <div className="absolute bottom-1/4 -right-32 h-96 w-96 rounded-full bg-secondary-500 opacity-20 blur-3xl" />
 
-      <div className="container relative flex min-h-screen flex-col items-center justify-center px-4 py-24 lg:flex-row lg:gap-16 lg:py-0">
+      <div className="container relative flex min-h-[calc(100svh-4.5rem)] flex-col items-center justify-center px-4 pt-14 pb-24 lg:flex-row lg:gap-16 lg:py-0">
         {/* Left — Text Content */}
         <div className="flex flex-1 flex-col items-center text-center lg:items-start lg:text-left">
           {/* Badge */}
@@ -70,11 +71,11 @@ const HeroSection = () => {
         </div>
 
         {/* Right — App Mockup */}
-        <div className="relative mt-16 flex flex-1 items-center justify-center lg:mt-0">
+        <div className="relative mt-16 hidden flex-1 items-center justify-center lg:mt-0 lg:flex">
           <div className="relative">
             <div className="absolute inset-0 scale-95 rounded-[3rem] bg-primary-500 opacity-30 blur-2xl" />
 
-            <div className="relative z-10 w-[285px] overflow-hidden rounded-[3rem] border-4 border-neutral-700 bg-black shadow-2xl sm:w-[300px]" style={{ aspectRatio: '1080/2340' }}>
+            <div className="relative z-10 h-[min(650px,calc(100svh_-_13rem))] overflow-hidden rounded-[3rem] border-4 border-neutral-700 bg-black shadow-2xl" style={{ aspectRatio: '1080/2340' }}>
               <Image
                 src="/app-screenshot.png"
                 alt="Tourkokan App"
@@ -114,13 +115,7 @@ const HeroSection = () => {
         </div>
       </div>
 
-      {/* Wave bottom */}
-      <div className="absolute bottom-0 left-0 w-full">
-        <svg viewBox="0 0 1440 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M0 80L1440 80L1440 40C1200 80 960 0 720 40C480 80 240 0 0 40L0 80Z" className="fill-white dark:fill-neutral-900" />
-        </svg>
-      </div>
-    </section>
+    </div>
   )
 }
 
