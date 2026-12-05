@@ -15,7 +15,8 @@
  * pause-on-hover would never let a full-screen hero move — the pointer is
  * almost always over it — and its resume-on-leave would override someone who
  * pressed pause. Here it plays unless the visitor prefers reduced motion,
- * pauses while focus is inside the carousel, and stays paused once paused.
+ * pauses while keyboard focus is inside the carousel, and stays paused once
+ * paused.
  */
 
 import AiTripSlide from '@/components/brand/AiTripSlide'
@@ -75,6 +76,13 @@ const HeroCarousel = () => {
     if (event.key === 'ArrowRight') emblaApi?.scrollNext()
   }
 
+  // Keyboard focus only. Chrome also focuses a button when it is clicked, so
+  // pausing on any focus stopped the slideshow for good the moment someone
+  // clicked an arrow or a dot — until they happened to click elsewhere.
+  const onFocus = (event: FocusEvent<HTMLElement>) => {
+    if (event.target.matches(':focus-visible')) setFocusInside(true)
+  }
+
   const onBlur = (event: FocusEvent<HTMLElement>) => {
     if (!event.currentTarget.contains(event.relatedTarget)) setFocusInside(false)
   }
@@ -88,7 +96,7 @@ const HeroCarousel = () => {
       aria-label={h.carouselLabel}
       className="relative"
       onKeyDown={onKeyDown}
-      onFocus={() => setFocusInside(true)}
+      onFocus={onFocus}
       onBlur={onBlur}
     >
       <div className="overflow-hidden" ref={emblaRef}>
