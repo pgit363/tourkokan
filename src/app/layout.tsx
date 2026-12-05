@@ -3,7 +3,6 @@ import { Metadata, Viewport } from 'next'
 import { Poppins } from 'next/font/google'
 import 'rc-slider/assets/index.css'
 import Script from 'next/script'
-import CustomizeControl from './customize-control'
 import ThemeProvider from './theme-provider'
 import WhatsAppButton from '@/components/brand/WhatsAppButton'
 import { AuthProvider } from '@/context/AuthContext'
@@ -150,10 +149,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <AuthProvider>
           <LanguageProvider>
             <ThemeProvider>
-              <div>
-                {children}
-                <CustomizeControl />
-              </div>
+              <div>{children}</div>
             </ThemeProvider>
             <WhatsAppButton />
             {/* <ChatBot /> */}
