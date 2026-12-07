@@ -7,6 +7,7 @@ import ThemeProvider from './theme-provider'
 import WhatsAppButton from '@/components/brand/WhatsAppButton'
 import { AuthProvider } from '@/context/AuthContext'
 import { LanguageProvider } from '@/context/LanguageContext'
+import { OPEN_GRAPH_BASE, TITLE_TEMPLATE, TWITTER_BASE } from '@/lib/seo'
 
 const poppins = Poppins({
   subsets: ['latin'],
@@ -28,7 +29,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    template: '%s — Tourkokan',
+    template: TITLE_TEMPLATE,
     default: 'Tourkokan — Discover the Magic of Tourkokan',
   },
   description:
@@ -67,30 +68,20 @@ export const metadata: Metadata = {
       'max-snippet': -1,
     },
   },
+  // The site-wide parts live in lib/seo.ts, shared with every page's own
+  // metadata (pageMetadata), so a page's preview cannot drift from these.
   openGraph: {
-    type: 'website',
-    locale: 'en_IN',
+    ...OPEN_GRAPH_BASE,
     url: SITE_URL,
-    siteName: 'Tourkokan',
     title: 'Tourkokan — Discover the Magic of Tourkokan',
     description:
       "Explore pristine beaches, ancient forts, and the vibrant culture of Maharashtra's Tourkokan coast with Tourkokan.",
-    images: [
-      {
-        url: '/og-image.png',
-        width: 1200,
-        height: 630,
-        alt: 'Tourkokan — Discover the Magic of Tourkokan',
-      },
-    ],
   },
   twitter: {
-    card: 'summary_large_image',
+    ...TWITTER_BASE,
     title: 'Tourkokan — Discover the Magic of Tourkokan',
     description:
       "Explore beaches, forts, and hidden gems of Maharashtra's Tourkokan coast.",
-    images: ['/og-image.png'],
-    creator: '@Tourkokan',
   },
   alternates: {
     canonical: SITE_URL,

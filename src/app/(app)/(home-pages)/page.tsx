@@ -6,7 +6,9 @@ import TestimonialsSection from '@/components/brand/TestimonialsSection'
 import { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Tourkokan — Discover the Magic of Tourkokan',
+  // Absolute: the name already says Tourkokan, and the root layout's
+  // "%s — Tourkokan" made it "… Magic of Tourkokan — Tourkokan".
+  title: { absolute: 'Tourkokan — Discover the Magic of Tourkokan' },
   description:
     "Your ultimate travel companion for exploring beaches, forts, culture, and hidden gems of Maharashtra's Tourkokan coast. Available on Google Play.",
   keywords: ['Tourkokan', 'Maharashtra', 'Tourism', 'Travel App', 'Tourkokan', 'Malvan', 'Ratnagiri', 'Sindhudurg', 'Ganpatipule', 'Tarkarli'],

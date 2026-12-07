@@ -2,6 +2,7 @@ import { PlayStoreBadge } from '@/components/brand/AppBadges'
 import { isValidReferralCode, playStoreUrl } from '@/lib/deeplinks'
 import { Metadata } from 'next'
 import Link from 'next/link'
+import { OPEN_GRAPH_BASE, TWITTER_BASE } from '@/lib/seo'
 
 /**
  * Referral landing page.
@@ -30,9 +31,16 @@ export async function generateMetadata({ params }: { params: Promise<{ code: str
     : 'Join Tourkokan and explore the beaches, forts, and hidden gems of the Konkan coast.'
 
   return {
-    title: `${title} — Tourkokan`,
+    // Absolute: it already names Tourkokan, and the site's " — Tourkokan"
+    // would say it twice.
+    title: { absolute: title },
     description,
-    openGraph: { title, description, type: 'website' },
+    // A personal invite is for sharing, not for search; and it is no copy of
+    // the homepage, which is what the inherited canonical said.
+    alternates: {},
+    robots: { index: false, follow: false },
+    openGraph: { ...OPEN_GRAPH_BASE, title, description },
+    twitter: { ...TWITTER_BASE, title, description },
   }
 }
 

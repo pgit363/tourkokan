@@ -14,6 +14,7 @@ import { HugeiconsIcon } from '@hugeicons/react'
 import { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import ListingTabs from './ListingTabs'
+import { NOT_FOR_SEARCH } from '@/lib/seo'
 
 export async function generateMetadata({ params }: { params: Promise<{ handle: string }> }): Promise<Metadata> {
   const { handle } = await params
@@ -23,12 +24,15 @@ export async function generateMetadata({ params }: { params: Promise<{ handle: s
     return {
       title: 'Author not found',
       description: 'The author you are looking for does not exist.',
+      ...NOT_FOR_SEARCH,
     }
   }
 
   return {
     title: `${author.displayName} - Author Profile`,
     description: `Explore the profile of ${author.displayName}, a top-rated host with ${author.reviewsCount} reviews and a star rating of ${author.starRating}. Discover their listings and read reviews from guests.`,
+    // The template's demo authors: kept out of search.
+    ...NOT_FOR_SEARCH,
   }
 }
 

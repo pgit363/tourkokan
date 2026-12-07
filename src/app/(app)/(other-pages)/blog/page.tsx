@@ -6,11 +6,10 @@ import SectionOurFeatures from '@/components/SectionOurFeatures'
 import { getBlogPosts } from '@/data/data'
 import { Metadata } from 'next'
 import React from 'react'
+import { NOT_FOR_SEARCH } from '@/lib/seo'
 
-export const metadata: Metadata = {
-  title: 'Blog',
-  description: 'Explore our blog for the latest news, articles, and insights on various topics.',
-}
+// The purchased template's demo blog (placeholder posts), not Tourkokan's.
+export const metadata: Metadata = { title: 'Blog', ...NOT_FOR_SEARCH }
 
 const BlogPage: React.FC = async () => {
   const blogPosts = await getBlogPosts()

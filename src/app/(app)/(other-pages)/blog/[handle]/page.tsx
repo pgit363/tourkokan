@@ -12,19 +12,17 @@ import { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import { NOT_FOR_SEARCH } from '@/lib/seo'
 
 export async function generateMetadata({ params }: { params: Promise<{ handle: string }> }): Promise<Metadata> {
   const { handle } = await params
   const post = await getBlogPostsByHandle(handle)
   if (!post) {
-    return {
-      title: 'Blog',
-      description:
-        'Stay up-to-date with the latest industry news as our marketing teams finds new ways to re-purpose old CSS tricks articles.',
-    }
+    return { title: 'Blog', ...NOT_FOR_SEARCH }
   }
+  // The template's demo posts: kept out of search.
   const { title, excerpt } = post
-  return { title, description: excerpt }
+  return { title, description: excerpt, ...NOT_FOR_SEARCH }
 }
 
 export default async function Page({ params }: { params: Promise<{ handle: string }> }) {
