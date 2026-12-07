@@ -6,6 +6,7 @@ import { VendorSite, vendorApi } from '@/lib/api'
 import ButtonPrimary from '@/shared/ButtonPrimary'
 import { usePathname, useRouter } from 'next/navigation'
 import { Loading } from './Loaders'
+import { DASHBOARD_TITLE } from './titles'
 import { useEffect, useState } from 'react'
 
 /**
@@ -36,15 +37,43 @@ export default function VendorGuard({ children }: { children: React.ReactNode })
   }, [isLoading, isRealUser, pathname, router])
 
   if (isLoading) {
-    return <Loading label={d.checking} />
+    return (
+      <>
+        <HeldHead />
+        <Loading label={d.checking} />
+      </>
+    )
   }
 
   // The redirect above is in flight; render nothing rather than the dashboard.
-  if (!isRealUser) return null
+  if (!isRealUser) return <HeldHead />
 
-  if (!isVendor) return <NotVendorYet />
+  if (!isVendor) {
+    return (
+      <>
+        <HeldHead />
+        <NotVendorYet />
+      </>
+    )
+  }
 
+  // The page's own title comes with it, from its section's layout. Until
+  // then — every branch above — the page is held back and its title with it.
   return <>{children}</>
+}
+
+/**
+ * What the held-back page would have put in <head> (see titles.ts): the tab's
+ * name, and that a dashboard is not for search engines. React moves both
+ * into <head> from here.
+ */
+function HeldHead() {
+  return (
+    <>
+      <title>{DASHBOARD_TITLE}</title>
+      <meta name="robots" content="noindex, nofollow" />
+    </>
+  )
 }
 
 /**
