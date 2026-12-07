@@ -60,7 +60,7 @@ export default function VendorBusinessesPage() {
     <div>
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-2xl font-semibold">{d.navBusinesses}</h1>
-        <ButtonPrimary href="/vendor/register">{d.addBusiness}</ButtonPrimary>
+        <ButtonPrimary href="/vendor/businesses/new">{d.addBusiness}</ButtonPrimary>
       </div>
 
       {error && <p className="mb-4 text-sm text-red-600">{error}</p>}

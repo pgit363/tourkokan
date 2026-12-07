@@ -2,10 +2,11 @@
 
 import { useAuth } from '@/context/AuthContext'
 import { useLang } from '@/context/LanguageContext'
+import { VendorSite, vendorApi } from '@/lib/api'
 import ButtonPrimary from '@/shared/ButtonPrimary'
 import { usePathname, useRouter } from 'next/navigation'
 import { Loading } from './Loaders'
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 
 /**
  * Who may see `/vendor/*`.
@@ -41,19 +42,69 @@ export default function VendorGuard({ children }: { children: React.ReactNode })
   // The redirect above is in flight; render nothing rather than the dashboard.
   if (!isRealUser) return null
 
-  // Signed in, but with no business yet. Not a redirect: being told why, with a way
-  // forward, beats being bounced into a wizard with no explanation.
-  if (!isVendor) {
+  if (!isVendor) return <NotVendorYet />
+
+  return <>{children}</>
+}
+
+/**
+ * Signed in, but not a vendor. Not a redirect: being told why, with a way
+ * forward, beats being bounced into a wizard with no explanation.
+ *
+ * "No business yet" was said to everyone, including someone whose
+ * registration is in and waiting to be checked (the role is granted on
+ * approval), and the way forward it offered was a registration the server
+ * refuses them. Their submissions say which it is.
+ */
+function NotVendorYet() {
+  const { t } = useLang()
+  const d = t.vendorDash
+  const v = t.vendor
+  const [sites, setSites] = useState<VendorSite[] | null>(null)
+
+  useEffect(() => {
+    let cancelled = false
+    vendorApi.mySubmissions().then(
+      (res) => !cancelled && setSites(res.data?.data ?? []),
+      () => !cancelled && setSites([])
+    )
+    return () => {
+      cancelled = true
+    }
+  }, [])
+
+  if (sites === null) return <Loading label={d.checking} />
+
+  if (sites.length) {
+    const rejected = sites.filter((s) => s.submission_status === 'rejected')
+    const allRejected = rejected.length === sites.length
     return (
       <div className="max-w-xl">
-        <h1 className="text-2xl font-semibold">{d.notVendorTitle}</h1>
-        <p className="mt-3 text-sm text-neutral-600 dark:text-neutral-300">{d.notVendorBody}</p>
-        <ButtonPrimary href="/vendor/register" className="mt-6">
-          {d.notVendorCta}
-        </ButtonPrimary>
+        <h1 className="text-2xl font-semibold">{allRejected ? v.rejectedTitle : v.pendingTitle}</h1>
+        {allRejected && rejected[0]?.rejection_reason && (
+          <p className="mt-3 text-sm text-neutral-600 dark:text-neutral-300">
+            <span className="font-medium">{v.rejectedReason}:</span> {rejected[0].rejection_reason}
+          </p>
+        )}
+        <p className="mt-3 text-sm text-neutral-600 dark:text-neutral-300">
+          {allRejected ? v.rejectedBody : v.pendingBody}
+        </p>
+        {allRejected && (
+          <ButtonPrimary href="/contact" className="mt-6">
+            {v.contactUs}
+          </ButtonPrimary>
+        )}
       </div>
     )
   }
 
-  return <>{children}</>
+  return (
+    <div className="max-w-xl">
+      <h1 className="text-2xl font-semibold">{d.notVendorTitle}</h1>
+      <p className="mt-3 text-sm text-neutral-600 dark:text-neutral-300">{d.notVendorBody}</p>
+      <ButtonPrimary href="/vendor/register" className="mt-6">
+        {d.notVendorCta}
+      </ButtonPrimary>
+    </div>
+  )
 }

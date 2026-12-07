@@ -56,8 +56,11 @@ const BrandFooter = () => {
     ],
     [t.footer.company]: [
       { label: t.footer.about, href: '/about' },
-      { label: t.footer.addPlace, href: '/vendor/register' },
-      { label: t.footer.listBusiness, href: '/subscription' },
+      // "List your business" is the registration itself; the plans are a page
+      // of their own. These were the wrong way round, and "Add a place" was a
+      // second door to the same registration (/add-place redirects there).
+      { label: t.footer.listBusiness, href: '/vendor/register' },
+      { label: t.footer.businessPlans, href: '/subscription' },
       { label: t.footer.advertise, href: '/advertise' },
       { label: t.footer.contact, href: '/contact' },
     ],
