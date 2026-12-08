@@ -18,13 +18,14 @@ import ProductAttributeFields from '@/components/brand/ProductAttributeFields'
 import { useAuth } from '@/context/AuthContext'
 import { useLang } from '@/context/LanguageContext'
 import type { Translations } from '@/i18n/translations'
-import { ApiError, BusinessCategory, ProductCategoryOption, vendorApi } from '@/lib/api'
+import { ApiError, BusinessCategory, ProductCategoryOption, Town, vendorApi } from '@/lib/api'
 import ButtonPrimary from '@/shared/ButtonPrimary'
 import ButtonSecondary from '@/shared/ButtonSecondary'
 import Input from '@/shared/Input'
 import Textarea from '@/shared/Textarea'
 import { ExclamationCircleIcon, PhotoIcon } from '@heroicons/react/24/outline'
 import Link from 'next/link'
+import TownPicker from './TownPicker'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import {
   BusinessForm,
@@ -64,7 +65,7 @@ interface Props {
 }
 
 export default function BusinessWizard({ mode, submit, onSuccess }: Props) {
-  const { t } = useLang()
+  const { t, lang } = useLang()
   const v = t.vendor
   const { refreshUser } = useAuth()
 
@@ -97,6 +98,8 @@ export default function BusinessWizard({ mode, submit, onSuccess }: Props) {
   const [focusField, setFocusField] = useState<string | null>(null)
 
   const [categories, setCategories] = useState<BusinessCategory[]>([])
+  /** null while loading */
+  const [towns, setTowns] = useState<Town[] | null>(null)
   const [productCats, setProductCats] = useState<ProductCategoryOption[] | null>(null)
 
   // The contact gate: the server asks for an email or mobile before a vendor
@@ -111,7 +114,14 @@ export default function BusinessWizard({ mode, submit, onSuccess }: Props) {
       (res) => setCategories(res.data ?? []),
       () => setCategories([])
     )
+    vendorApi.towns().then(
+      (res) => setTowns(res.data ?? []),
+      () => setTowns([])
+    )
   }, [])
+
+  const town = towns?.find((x) => x.id === form.townId)
+  const townName = town ? (lang === 'mr' && town.mr_name ? town.mr_name : town.name) : ''
 
   // Listing categories follow the business categories chosen on step one.
   useEffect(() => {
@@ -531,6 +541,19 @@ export default function BusinessWizard({ mode, submit, onSuccess }: Props) {
 
         {step === 'location' && (
           <>
+            <Field id="townId" label={v.town} hint={v.townHint} error={errors.townId}>
+              <TownPicker
+                towns={towns}
+                value={form.townId}
+                onChange={(id) => update('townId', id)}
+                lang={lang}
+                placeholder={v.townPh}
+                loadingText={t.common.loading}
+                noneText={v.townNone}
+                className={edge('townId')}
+                inputProps={ctl('townId')}
+              />
+            </Field>
             <Field id="mapsUrl" label={v.mapsUrl} error={errors.mapsUrl}>
               <div className="flex flex-col gap-2 sm:flex-row">
                 <Input
@@ -841,6 +864,12 @@ export default function BusinessWizard({ mode, submit, onSuccess }: Props) {
               label={v.reviewPhotos}
               value={[form.image && v.bizImage, form.logo && v.bizLogo].filter(Boolean).join(', ')}
               onEdit={() => goTo(steps.indexOf('photos'))}
+              edit={v.edit}
+            />
+            <ReviewRow
+              label={v.town}
+              value={townName}
+              onEdit={() => goTo(steps.indexOf('location'))}
               edit={v.edit}
             />
             <ReviewRow

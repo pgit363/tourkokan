@@ -844,6 +844,19 @@ export interface VendorProduct {
   default_variant?: { price?: string | number | null } | null
 }
 
+/**
+ * A town a business can be registered in (a city or a village), from /v2/towns.
+ * Both names as stored, since the language is chosen here in the browser; `area`
+ * is the taluka a village is in.
+ */
+export interface Town {
+  id: number
+  name: string
+  mr_name?: string | null
+  area?: string | null
+  mr_area?: string | null
+}
+
 export interface ProductCategoryOption {
   id: number
   name: string
@@ -865,6 +878,9 @@ export const vendorApi = {
       method: 'POST',
       body: JSON.stringify({ category_ids: categoryIds }),
     }),
+
+  /** The towns a business can be in — the registration form's town picker. */
+  towns: () => apiFetch<{ data: Town[] }>('/v2/towns', { method: 'POST', body: JSON.stringify({}) }),
 
   parseMapUrl: (url: string) =>
     apiFetch<{ data: { latitude: number; longitude: number } }>('/v2/parseMapUrl', {

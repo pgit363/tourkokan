@@ -23,6 +23,8 @@ export interface BusinessForm {
   description: string
   tagLine: string
   categoryIds: number[]
+  /** The town it is in (a /v2/towns id) — sent as parent_id. */
+  townId: number | ''
   mapsUrl: string
   latitude: string
   longitude: string
@@ -49,6 +51,7 @@ export const EMPTY_BUSINESS_FORM: BusinessForm = {
   description: '',
   tagLine: '',
   categoryIds: [],
+  townId: '',
   mapsUrl: '',
   latitude: '',
   longitude: '',
@@ -77,7 +80,7 @@ export type FieldErrors = Partial<Record<string, string>>
 const STEP_FIELDS: Record<Exclude<StepKey, 'review'>, string[]> = {
   business: ['name', 'description', 'tagLine', 'categoryIds'],
   photos: ['image', 'logo'],
-  location: ['mapsUrl', 'latitude', 'longitude', 'pinCode'],
+  location: ['townId', 'mapsUrl', 'latitude', 'longitude', 'pinCode'],
   contact: ['phone', 'whatsapp', 'website'],
   verify: ['regNumber', 'regDoc', 'consent'],
   product: ['productCategoryId', 'productName', 'productPrice', 'productDesc'],
@@ -151,6 +154,8 @@ export function validateField(field: string, form: BusinessForm, v: V, schema?: 
     case 'image':
     case 'logo':
       return fileError(form[field], IMAGE_TYPES, MAX_IMAGE_BYTES, v.errImageType, v.errImageSize)
+    case 'townId':
+      return form.townId ? '' : v.errTown
     case 'mapsUrl':
       // No location at all is one problem, said once, under the link — the
       // usual way to give one. Under the latitude it was squeezed into half
@@ -232,6 +237,7 @@ const SERVER_FIELD: Record<string, string> = {
   description: 'description',
   tag_line: 'tagLine',
   categories: 'categoryIds',
+  parent_id: 'townId',
   domain_name: 'website',
   phone: 'phone',
   whatsapp: 'whatsapp',
@@ -282,6 +288,7 @@ export function buildFormData(form: BusinessForm, opts: { includeProduct: boolea
   fd.append('description', form.description.trim())
   fd.append('latitude', form.latitude.trim())
   fd.append('longitude', form.longitude.trim())
+  if (form.townId) fd.append('parent_id', String(form.townId))
   if (form.tagLine.trim()) fd.append('tag_line', form.tagLine.trim())
   if (form.pinCode.trim()) fd.append('pin_code', form.pinCode.trim())
   if (form.phone.trim()) fd.append('phone', form.phone.trim())
