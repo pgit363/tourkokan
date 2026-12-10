@@ -222,6 +222,7 @@ export interface Category {
   sub_categories?: Category[]
 }
 
+/** One /v2/routes result. Laravel sends relations in snake_case. */
 export interface Route {
   id: number
   name: string
@@ -230,19 +231,11 @@ export interface Route {
   start_time?: string
   end_time?: string
   total_time?: string
-  distance?: string
-  sourcePlace?: Site
-  destinationPlace?: Site
-  routeStops?: RouteStop[]
-}
-
-export interface RouteStop {
-  id: number
-  place_id: number
-  arrival_time?: string
-  departure_time?: string
-  order?: number
-  place?: Site
+  distance?: string | number | null
+  route_stops_count?: number
+  source_place?: Pick<Site, 'id' | 'name'> & { mr_name?: string | null }
+  destination_place?: Pick<Site, 'id' | 'name'> & { mr_name?: string | null }
+  bus_type?: { id: number; type?: string | null } | null
 }
 
 export interface Event {
