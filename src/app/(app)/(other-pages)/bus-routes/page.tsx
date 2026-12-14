@@ -5,71 +5,71 @@ import DownloadAppModal from '@/components/brand/DownloadAppModal'
 import { useLang } from '@/context/LanguageContext'
 import { useEffect, useRef, useState } from 'react'
 
-const RouteCard = ({ route }: { route: Route }) => {
-  const { t } = useLang()
-  return (
-  <div className="rounded-2xl border border-neutral-100 bg-white p-6 shadow-sm dark:border-neutral-700 dark:bg-neutral-800">
-    <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-      {/* Route name & endpoints */}
-      <div className="flex-1">
-        <h3 className="font-semibold text-neutral-900 dark:text-white">{route.name}</h3>
-        <div className="mt-2 flex items-center gap-2 text-sm text-neutral-500">
-          <span className="rounded-lg bg-green-50 px-2 py-1 font-medium text-green-700 dark:bg-green-900/20 dark:text-green-400">
-            {route.sourcePlace?.name ?? `Place #${route.source_place_id}`}
-          </span>
-          <svg className="h-4 w-4 shrink-0 text-neutral-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-          </svg>
-          <span className="rounded-lg bg-blue-50 px-2 py-1 font-medium text-blue-700 dark:bg-blue-900/20 dark:text-blue-400">
-            {route.destinationPlace?.name ?? `Place #${route.destination_place_id}`}
-          </span>
-        </div>
-      </div>
+/** A timetable time as "6:05 AM", or null — 00:00 is how a missing time was imported. */
+function clock(value?: string | null): string | null {
+  const m = /^(\d{1,2}):(\d{2})/.exec(value ?? '')
+  if (!m || /^00:00(:00)?$/.test(value ?? '')) return null
+  const h = Number(m[1])
+  return `${((h + 11) % 12) + 1}:${m[2]} ${h < 12 ? 'AM' : 'PM'}`
+}
 
-      {/* Time/Distance info */}
-      <div className="flex flex-wrap gap-4 text-sm text-neutral-500 sm:text-right">
-        {route.start_time && (
-          <div>
-            <p className="text-xs text-neutral-400">{t.busRoutes.departure}</p>
-            <p className="font-medium text-neutral-900 dark:text-white">{route.start_time}</p>
+/**
+ * One route in the list. Laravel sends its places as `source_place` and
+ * `destination_place`; the card read `sourcePlace`, so every route showed
+ * "Place #1234" for both ends. Times arrive as "06:05:00" and are shown on the
+ * clock; 00:00 means none was recorded.
+ */
+const RouteCard = ({ route }: { route: Route }) => {
+  const { t, lang } = useLang()
+  const b = t.busRoutes
+  const named = (p?: { name?: string | null; mr_name?: string | null } | null) =>
+    (lang === 'mr' && p?.mr_name) || p?.name || ''
+  const km = (v?: string | number | null) => (v == null || v === '' ? null : `${Number(v).toFixed(1)} km`)
+
+  const from = named(route.source_place) || `#${route.source_place_id}`
+  const to = named(route.destination_place) || `#${route.destination_place_id}`
+  return (
+    <div className="rounded-2xl border border-neutral-100 bg-white p-6 shadow-sm dark:border-neutral-700 dark:bg-neutral-800">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        {/* Route name & endpoints */}
+        <div className="flex-1">
+          <h3 className="font-semibold text-neutral-900 dark:text-white">{route.name}</h3>
+          <div className="mt-2 flex items-center gap-2 text-sm text-neutral-500">
+            <span className="rounded-lg bg-green-50 px-2 py-1 font-medium text-green-700 dark:bg-green-900/20 dark:text-green-400">
+              {from}
+            </span>
+            <svg className="h-4 w-4 shrink-0 text-neutral-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+            </svg>
+            <span className="rounded-lg bg-blue-50 px-2 py-1 font-medium text-blue-700 dark:bg-blue-900/20 dark:text-blue-400">
+              {to}
+            </span>
           </div>
-        )}
-        {route.end_time && (
-          <div>
-            <p className="text-xs text-neutral-400">{t.busRoutes.arrival}</p>
-            <p className="font-medium text-neutral-900 dark:text-white">{route.end_time}</p>
-          </div>
-        )}
-        {route.total_time && (
-          <div>
-            <p className="text-xs text-neutral-400">{t.busRoutes.duration}</p>
-            <p className="font-medium text-neutral-900 dark:text-white">{route.total_time}</p>
-          </div>
-        )}
-        {route.distance && (
-          <div>
-            <p className="text-xs text-neutral-400">{t.busRoutes.distance}</p>
-            <p className="font-medium text-neutral-900 dark:text-white">{route.distance}</p>
-          </div>
-        )}
+        </div>
+
+        {/* Time/Distance info */}
+        <div className="flex flex-wrap gap-4 text-sm text-neutral-500 sm:text-right">
+          {clock(route.start_time) && (
+            <div>
+              <p className="text-xs text-neutral-400">{b.departure}</p>
+              <p className="font-medium text-neutral-900 dark:text-white">{clock(route.start_time)}</p>
+            </div>
+          )}
+          {clock(route.end_time) && (
+            <div>
+              <p className="text-xs text-neutral-400">{b.arrival}</p>
+              <p className="font-medium text-neutral-900 dark:text-white">{clock(route.end_time)}</p>
+            </div>
+          )}
+          {km(route.distance) && (
+            <div>
+              <p className="text-xs text-neutral-400">{b.distance}</p>
+              <p className="font-medium text-neutral-900 dark:text-white">{km(route.distance)}</p>
+            </div>
+          )}
+        </div>
       </div>
     </div>
-
-    {/* Stops */}
-    {route.routeStops && route.routeStops.length > 0 && (
-      <div className="mt-4 border-t border-neutral-100 pt-4 dark:border-neutral-700">
-        <p className="mb-2 text-xs font-medium uppercase tracking-wide text-neutral-400">{t.busRoutes.stops}</p>
-        <div className="flex flex-wrap gap-2">
-          {route.routeStops.map((stop, i) => (
-            <span key={stop.id} className="rounded-full bg-neutral-100 px-3 py-1 text-xs text-neutral-600 dark:bg-neutral-700 dark:text-neutral-300">
-              {stop.place?.name ?? `Stop ${i + 1}`}
-              {stop.arrival_time ? ` · ${stop.arrival_time}` : ''}
-            </span>
-          ))}
-        </div>
-      </div>
-    )}
-  </div>
   )
 }
 

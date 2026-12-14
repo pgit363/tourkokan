@@ -222,6 +222,7 @@ export interface Category {
   sub_categories?: Category[]
 }
 
+/** One /v2/routes result. Laravel sends relations in snake_case. */
 export interface Route {
   id: number
   name: string
@@ -230,19 +231,11 @@ export interface Route {
   start_time?: string
   end_time?: string
   total_time?: string
-  distance?: string
-  sourcePlace?: Site
-  destinationPlace?: Site
-  routeStops?: RouteStop[]
-}
-
-export interface RouteStop {
-  id: number
-  place_id: number
-  arrival_time?: string
-  departure_time?: string
-  order?: number
-  place?: Site
+  distance?: string | number | null
+  route_stops_count?: number
+  source_place?: Pick<Site, 'id' | 'name'> & { mr_name?: string | null }
+  destination_place?: Pick<Site, 'id' | 'name'> & { mr_name?: string | null }
+  bus_type?: { id: number; type?: string | null } | null
 }
 
 export interface Event {
@@ -844,6 +837,19 @@ export interface VendorProduct {
   default_variant?: { price?: string | number | null } | null
 }
 
+/**
+ * A town a business can be registered in (a city or a village), from /v2/towns.
+ * Both names as stored, since the language is chosen here in the browser; `area`
+ * is the taluka a village is in.
+ */
+export interface Town {
+  id: number
+  name: string
+  mr_name?: string | null
+  area?: string | null
+  mr_area?: string | null
+}
+
 export interface ProductCategoryOption {
   id: number
   name: string
@@ -865,6 +871,9 @@ export const vendorApi = {
       method: 'POST',
       body: JSON.stringify({ category_ids: categoryIds }),
     }),
+
+  /** The towns a business can be in — the registration form's town picker. */
+  towns: () => apiFetch<{ data: Town[] }>('/v2/towns', { method: 'POST', body: JSON.stringify({}) }),
 
   parseMapUrl: (url: string) =>
     apiFetch<{ data: { latitude: number; longitude: number } }>('/v2/parseMapUrl', {

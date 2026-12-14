@@ -1,6 +1,6 @@
 import VendorStartCta from '@/components/brand/VendorStartCta'
 import { CheckIcon } from '@heroicons/react/24/solid'
-import { Metadata } from 'next'
+import { pageMetadata } from '@/lib/seo'
 
 /**
  * List-your-business + plans page.
@@ -102,11 +102,13 @@ const categories = [
   'Farm & Alphonso produce',
 ]
 
-export const metadata: Metadata = {
-  title: 'List your business on TourKokan',
+export const metadata = pageMetadata({
+  // The name the footer links it by.
+  title: 'Plans for businesses',
   description:
     'Put your Kokan business in front of travellers. List your place, add your products and services, and get direct leads — free for the launch year.',
-}
+  path: '/subscription',
+})
 
 const Page = () => {
   const renderPlan = (plan: Plan, index: number) => (

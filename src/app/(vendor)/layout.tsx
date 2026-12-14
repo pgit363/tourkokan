@@ -1,5 +1,9 @@
+import { dashboardMetadata } from './titles'
 import VendorGuard from './VendorGuard'
 import VendorShell from './VendorShell'
+
+// Each section's layout names itself under this; see titles.ts.
+export const metadata = dashboardMetadata
 
 /**
  * `/vendor/*` — the vendor's own console.

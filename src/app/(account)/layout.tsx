@@ -1,6 +1,15 @@
 import React, { FC } from 'react'
 import { ApplicationLayout } from '../(app)/application-layout'
 import { PageNavigation } from './PageNavigation'
+import { pageMetadata } from '@/lib/seo'
+
+// Someone's own account: not for search, and no copy of the homepage, which
+// is what every page here said of itself (title and canonical link included).
+export const metadata = pageMetadata({
+  title: 'Your account',
+  description: 'Your Tourkokan account.',
+  index: false,
+})
 
 interface Props {
   children?: React.ReactNode

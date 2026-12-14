@@ -1,11 +1,12 @@
 import { PlayStoreBadge } from '@/components/brand/AppBadges'
-import { Metadata } from 'next'
 import Link from 'next/link'
+import { pageMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = {
-  title: 'Download the App — Tourkokan',
+export const metadata = pageMetadata({
+  title: 'Download the app',
   description: 'Download the Tourkokan app to explore destinations, add places, comment, rate, and get the full experience.',
-}
+  path: '/download',
+})
 
 export default async function DownloadPage({ searchParams }: { searchParams?: Promise<{ reason?: string }> }) {
   const reason = (await searchParams)?.reason
