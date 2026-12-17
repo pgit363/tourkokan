@@ -258,8 +258,8 @@ const en = {
     // Hero
     nowAvailable: 'Now Available on Google Play',
     heroTitle1: 'Discover the',
-    heroTitle2: 'Magic of Tourkokan',
-    heroSubtitle: "Your ultimate travel companion for exploring the pristine beaches, ancient forts, lush forests, and vibrant culture of Maharashtra's Tourkokan coast.",
+    heroTitle2: 'Magic of Konkan',
+    heroSubtitle: "Your travel companion for the beaches, forts, forests and culture of Maharashtra's Konkan coast — from Malvan and Tarkarli to Devgad and Vengurla.",
     statDestinations: 'Destinations',
     statBusRoutes: 'Bus Routes',
     statExperiences: 'Experiences',
