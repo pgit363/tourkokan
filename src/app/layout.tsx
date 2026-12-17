@@ -2,12 +2,11 @@ import '@/styles/tailwind.css'
 import { Metadata, Viewport } from 'next'
 import { Poppins } from 'next/font/google'
 import 'rc-slider/assets/index.css'
-import Script from 'next/script'
 import ThemeProvider from './theme-provider'
 import WhatsAppButton from '@/components/brand/WhatsAppButton'
 import { AuthProvider } from '@/context/AuthContext'
 import { LanguageProvider } from '@/context/LanguageContext'
-import { OPEN_GRAPH_BASE, TITLE_TEMPLATE, TWITTER_BASE } from '@/lib/seo'
+import { OPEN_GRAPH_BASE, SITE_JSON_LD, TITLE_TEMPLATE, TWITTER_BASE } from '@/lib/seo'
 
 const poppins = Poppins({
   subsets: ['latin'],
@@ -30,26 +29,27 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     template: TITLE_TEMPLATE,
-    default: 'Tourkokan — Discover the Magic of Tourkokan',
+    default: 'Tourkokan — Konkan Travel Guide: Beaches, Forts & Bus Timetables',
   },
   description:
-    "Your ultimate travel companion for exploring the pristine beaches, ancient forts, lush forests, and vibrant culture of Maharashtra's Tourkokan coast. Available on Google Play.",
+    'Plan your Konkan trip with Tourkokan (Tour Kokan): beaches, forts and temples across Sindhudurg — Malvan, Tarkarli, Devgad, Vengurla — with MSRTC bus timetables. Free on Google Play.',
   keywords: [
-    'Tourkokan',
-    'Tourkokan Tourism',
-    'Tourkokan Travel App',
-    'Maharashtra Travel',
-    'Malvan',
-    'Ratnagiri',
+    'Konkan',
+    'Kokan',
+    'Konkan tourism',
     'Sindhudurg',
-    'Ganpatipule',
+    'Malvan',
     'Tarkarli',
     'Devgad',
-    'Alibag',
-    'Tourkokan beaches',
-    'Tourkokan forts',
-    'Tourkokan food',
-    'bus routes Tourkokan',
+    'Vengurla',
+    'Sawantwadi',
+    'Kudal',
+    'Sindhudurg fort',
+    'Konkan beaches',
+    'Konkan forts',
+    'MSRTC bus timetable Sindhudurg',
+    'Tourkokan',
+    'Tour Kokan',
   ],
   authors: [{ name: 'Tourkokan', url: SITE_URL }],
   creator: 'Tourkokan',
@@ -73,15 +73,13 @@ export const metadata: Metadata = {
   openGraph: {
     ...OPEN_GRAPH_BASE,
     url: SITE_URL,
-    title: 'Tourkokan — Discover the Magic of Tourkokan',
-    description:
-      "Explore pristine beaches, ancient forts, and the vibrant culture of Maharashtra's Tourkokan coast with Tourkokan.",
+    title: 'Tourkokan — Konkan Travel Guide: Beaches, Forts & Bus Timetables',
+    description: 'Beaches, forts, temples and MSRTC bus timetables across Sindhudurg and the Konkan coast.',
   },
   twitter: {
     ...TWITTER_BASE,
-    title: 'Tourkokan — Discover the Magic of Tourkokan',
-    description:
-      "Explore beaches, forts, and hidden gems of Maharashtra's Tourkokan coast.",
+    title: 'Tourkokan — Konkan Travel Guide: Beaches, Forts & Bus Timetables',
+    description: 'Beaches, forts, temples and MSRTC bus timetables across Sindhudurg and the Konkan coast.',
   },
   alternates: {
     canonical: SITE_URL,
@@ -93,47 +91,15 @@ export const metadata: Metadata = {
   },
 }
 
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'MobileApplication',
-  name: 'Tourkokan',
-  url: SITE_URL,
-  description:
-    "Your ultimate travel companion for exploring the pristine beaches, ancient forts, and vibrant culture of Maharashtra's Tourkokan coast.",
-  applicationCategory: 'TravelApplication',
-  operatingSystem: 'Android',
-  offers: {
-    '@type': 'Offer',
-    price: '0',
-    priceCurrency: 'INR',
-  },
-  aggregateRating: {
-    '@type': 'AggregateRating',
-    ratingValue: '4.8',
-    ratingCount: '100',
-    bestRating: '5',
-  },
-  author: {
-    '@type': 'Organization',
-    name: 'Tourkokan',
-    url: SITE_URL,
-    email: 'support@Tourkokan.com',
-    sameAs: [
-      'https://www.facebook.com/Tourkokan',
-      'https://www.instagram.com/Tourkokan',
-      'https://play.google.com/store/apps/details?id=com.Tourkokan',
-    ],
-  },
-}
-
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={poppins.className}>
       <head>
-        <Script
-          id="json-ld"
+        {/* In the HTML itself, so search engines read it: next/script added it
+            only after the page loaded, and crawlers never saw it. */}
+        <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(SITE_JSON_LD) }}
         />
       </head>
       <body className="bg-white text-neutral-900 dark:bg-neutral-900 dark:text-neutral-100">

@@ -6,7 +6,7 @@ const facts = [
     id: '1',
     heading: '720 km',
     subHeading:
-      'Maharashtra\'s Tourkokan coastline — one of India\'s longest and most scenic stretches, from Dahanu to Goa. (Source: Maharashtra Tourism)',
+      'Maharashtra\'s Konkan coastline — one of India\'s longest and most scenic stretches, from Dahanu to Goa. (Source: Maharashtra Tourism)',
   },
   {
     id: '2',
@@ -18,13 +18,13 @@ const facts = [
     id: '3',
     heading: '5 Million+',
     subHeading:
-      'Tourists visit the Tourkokan coast every year, with Malvan, Alibaug, and Ganpatipule among the top destinations. (Source: Maharashtra Tourism)',
+      'Tourists visit the Konkan coast every year, with Malvan, Alibaug, and Ganpatipule among the top destinations. (Source: Maharashtra Tourism)',
   },
   {
     id: '4',
     heading: '200+ Beaches',
     subHeading:
-      'Pristine beaches along the Tourkokan coast — from Tarkarli\'s turquoise waters to Harihareshwar\'s sacred shores.',
+      'Pristine beaches along the Konkan coast — from Tarkarli\'s turquoise waters to Harihareshwar\'s sacred shores.',
   },
   {
     id: '5',

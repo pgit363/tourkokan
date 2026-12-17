@@ -210,6 +210,8 @@ export interface Site {
   latitude?: number
   longitude?: number
   categories?: Category[]
+  /** Present on getSite: the place's reviewed photos. */
+  gallery?: { id?: number; path: string; title?: string | null }[]
 }
 
 export interface Category {
