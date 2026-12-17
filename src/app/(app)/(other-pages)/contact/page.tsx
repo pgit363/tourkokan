@@ -118,7 +118,7 @@ const ContactPage = () => {
                 <h3 className="mb-4 text-sm font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">{t.contact.followUs}</h3>
                 <div className="flex gap-3">
                   <a
-                    href="https://www.facebook.com/Tourkokan"
+                    href="https://www.facebook.com/tour_kokan"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex h-10 w-10 items-center justify-center rounded-full border border-neutral-200 text-neutral-500 transition hover:border-primary-500 hover:text-primary-600 dark:border-neutral-700 dark:text-neutral-400"
@@ -129,7 +129,7 @@ const ContactPage = () => {
                     </svg>
                   </a>
                   <a
-                    href="https://www.instagram.com/Tourkokan"
+                    href="https://www.instagram.com/tour_kokan/"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex h-10 w-10 items-center justify-center rounded-full border border-neutral-200 text-neutral-500 transition hover:border-primary-500 hover:text-primary-600 dark:border-neutral-700 dark:text-neutral-400"

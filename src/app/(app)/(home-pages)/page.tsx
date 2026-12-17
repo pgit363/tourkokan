@@ -6,12 +6,10 @@ import TestimonialsSection from '@/components/brand/TestimonialsSection'
 import { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  // Absolute: the name already says Tourkokan, and the root layout's
-  // "%s — Tourkokan" made it "… Magic of Tourkokan — Tourkokan".
-  title: { absolute: 'Tourkokan — Discover the Magic of Tourkokan' },
-  description:
-    "Your ultimate travel companion for exploring beaches, forts, culture, and hidden gems of Maharashtra's Tourkokan coast. Available on Google Play.",
-  keywords: ['Tourkokan', 'Maharashtra', 'Tourism', 'Travel App', 'Tourkokan', 'Malvan', 'Ratnagiri', 'Sindhudurg', 'Ganpatipule', 'Tarkarli'],
+  // Absolute: the name already says Tourkokan, so no " — Tourkokan" after it.
+  title: { absolute: 'Tourkokan — Konkan Travel Guide: Beaches, Forts & Bus Timetables' },
+  description: 'Plan your Konkan trip with Tourkokan (Tour Kokan): beaches, forts and temples across Sindhudurg — Malvan, Tarkarli, Devgad, Vengurla — with MSRTC bus timetables. Free on Google Play.',
+  alternates: { canonical: '/' },
 }
 
 export default function Page() {

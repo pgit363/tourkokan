@@ -22,7 +22,60 @@ export const SHARE_IMAGE = {
   url: '/og-image.png',
   width: 1200,
   height: 630,
-  alt: 'Tourkokan — Discover the Magic of Tourkokan',
+  alt: 'Tourkokan — Konkan travel guide: beaches, forts, temples and bus timetables across Sindhudurg',
+}
+
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://tourkokan.com'
+
+/** The app's Play Store listing. */
+export const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.tourkokan'
+
+/** Our accounts elsewhere: they tell search engines these all belong to one brand. */
+export const SOCIAL_PROFILES = [
+  'https://www.instagram.com/tour_kokan/',
+  'https://www.facebook.com/tour_kokan',
+  PLAY_STORE_URL,
+]
+
+/**
+ * Who we are, for search engines: the organisation, the website and the app,
+ * linked to each other. "Tour Kokan" is how the logo spells it and how many
+ * people type it. No rating here: a rating in structured data has to match
+ * real reviews, and Google penalises one it cannot verify.
+ */
+export const SITE_JSON_LD = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${SITE_URL}/#organization`,
+      name: SITE_NAME,
+      alternateName: ['Tour Kokan', 'TourKokan'],
+      url: SITE_URL,
+      logo: `${SITE_URL}/logo.png`,
+      email: 'support@tourkokan.com',
+      areaServed: 'Sindhudurg, Konkan, Maharashtra, India',
+      sameAs: SOCIAL_PROFILES,
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE_URL}/#website`,
+      name: SITE_NAME,
+      alternateName: ['Tour Kokan', 'TourKokan'],
+      url: SITE_URL,
+      inLanguage: ['en-IN', 'mr-IN'],
+      publisher: { '@id': `${SITE_URL}/#organization` },
+    },
+    {
+      '@type': 'MobileApplication',
+      name: SITE_NAME,
+      operatingSystem: 'Android',
+      applicationCategory: 'TravelApplication',
+      installUrl: PLAY_STORE_URL,
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
+      publisher: { '@id': `${SITE_URL}/#organization` },
+    },
+  ],
 }
 
 /** Everything a link preview carries besides the page's own words. */
