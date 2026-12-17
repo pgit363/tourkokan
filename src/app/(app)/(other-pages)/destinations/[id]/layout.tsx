@@ -1,7 +1,8 @@
 import { pageMetadata } from '@/lib/seo'
 
-// One prerendered page answers every address here, so it names none: a
-// canonical (or the list page's, inherited) would point them all at one URL.
+// Only a fallback: each place's page sets its own title, description and
+// canonical (page.tsx generateMetadata). Kept so nothing inherits the list
+// page's canonical.
 export const metadata = pageMetadata({
   title: 'Place to visit',
   description: 'A place to visit on the Kokan coast — photos, details and what is nearby, on Tourkokan.',

@@ -6,24 +6,50 @@ import DownloadAppModal from '@/components/brand/DownloadAppModal'
 import Link from 'next/link'
 import { useParams } from 'next/navigation'
 import { useEffect, useState } from 'react'
+// A type only: importing the list itself here would ship it to every browser.
+import type { PublicPlace } from '@/lib/publicPlaces'
 
-export default function DestinationDetailPage() {
+/** The build's copy of a place, in the shape getSite returns. */
+function fromBuild(p: PublicPlace): Site {
+  return {
+    id: p.id,
+    name: p.name,
+    mr_name: p.mr_name ?? undefined,
+    image: p.image ?? p.photos[0] ?? undefined,
+    description: p.description ?? undefined,
+    rating_avg_rate: p.rating,
+    latitude: p.latitude ?? undefined,
+    longitude: p.longitude ?? undefined,
+    categories: p.categories.map((c, i) => ({ id: i, name: c.name, mr_name: c.mr_name ?? undefined, code: c.code })),
+    gallery: p.photos.map((path) => ({ path })),
+  }
+}
+
+/**
+ * `initial` is the place as it was at build time: the page shows it at once
+ * (and search engines read it), then swaps in the live details once they load.
+ * Without it the page loads everything in the browser.
+ */
+export default function DestinationDetailPage({ initial }: { initial?: PublicPlace }) {
   const { id } = useParams<{ id: string }>()
   const { t, lang } = useLang()
 
-  const [site, setSite] = useState<Site | null>(null)
+  const [site, setSite] = useState<Site | null>(initial ? fromBuild(initial) : null)
   const [comments, setComments] = useState<Comment[]>([])
-  const [loading, setLoading] = useState(true)
+  const [loading, setLoading] = useState(!initial)
   const [error, setError] = useState('')
   const [showDownloadModal, setShowDownloadModal] = useState(false)
 
   useEffect(() => {
     if (!id) return
-    setLoading(true)
+    if (!initial) setLoading(true)
     sitesApi
       .get(Number(id))
       .then((res) => setSite(res.data))
       .catch((err) => {
+        // With the build's copy on screen, a failed refresh (a visitor who is
+        // not signed in, say) leaves it there rather than an error.
+        if (initial) return
         if (!(err instanceof ApiError && err.isServerError))
           setError(err instanceof ApiError ? err.message : 'Failed to load destination.')
       })
@@ -33,7 +59,7 @@ export default function DestinationDetailPage() {
       .list('Site', Number(id))
       .then((res) => setComments(res.data.data))
       .catch(() => {})
-  }, [id])
+  }, [id, initial])
 
 if (loading) {
     return (
@@ -94,14 +120,14 @@ if (loading) {
           )}
 
           {/* Gallery preview */}
-          {(site as any).gallery && (site as any).gallery.length > 0 && (
+          {site.gallery && site.gallery.length > 0 && (
             <div className="mt-8">
               <h2 className="mb-4 text-xl font-semibold text-neutral-900 dark:text-white">{t.destinations.photosLabel}</h2>
               <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
-                {(site as any).gallery.slice(0, 8).map((g: any, i: number) => (
+                {site.gallery.slice(0, 8).map((g, i) => (
                   <div key={g.id ?? i} className="aspect-square overflow-hidden rounded-xl bg-neutral-100 dark:bg-neutral-700">
                     {ftpUrl(g.path) && (
-                      <img src={ftpUrl(g.path)!} alt={g.title ?? ''} className="h-full w-full object-cover" />
+                      <img src={ftpUrl(g.path)!} alt={g.title || `${site.name} — photo ${i + 1}`} className="h-full w-full object-cover" />
                     )}
                   </div>
                 ))}
