@@ -1,6 +1,13 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: false,
+  // The test site (test.tourkokan.com) is a full copy of the real one, so it
+  // must stay out of search results. deploy:test sets SITE_NOINDEX=1; the
+  // header beats any page's own "index" tag.
+  async headers() {
+    if (process.env.SITE_NOINDEX !== '1') return []
+    return [{ source: '/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] }]
+  },
   async rewrites() {
     const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:8000'
     return [
