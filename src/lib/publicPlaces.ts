@@ -63,3 +63,13 @@ export function summary(p: PublicPlace): string {
   const text = lead ? `${base} — ${kind ? `${kind}, ` : ''}${where}.` : base
   return text.length <= 155 ? text : `${text.slice(0, 152).replace(/\s+\S*$/, '')}…`
 }
+
+const BY_NAME = new Map(PLACES.map((p) => [p.name.trim().toLowerCase(), p]))
+
+/**
+ * A place by its exact name. Hand-written pages (the Konkan tour guide) name
+ * places this way, because ids differ between the test and live servers.
+ */
+export function findPlaceByName(name: string): PublicPlace | undefined {
+  return BY_NAME.get(name.trim().toLowerCase())
+}

@@ -50,6 +50,7 @@ const BrandFooter = () => {
   const footerLinks = {
     [t.footer.explore]: [
       { label: t.footer.destinations, href: '/destinations' },
+      { label: t.footer.konkanTour, href: '/konkan-tour' },
       { label: t.footer.events, href: '/events' },
       { label: t.footer.busRoutes, href: '/bus-routes' },
       { label: t.footer.gallery, href: '/gallery' },

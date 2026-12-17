@@ -12,6 +12,7 @@ type Entry = [path: string, changeFrequency: MetadataRoute.Sitemap[number]['chan
 const PAGES: Entry[] = [
   ['', 'weekly', 1],
   ['/destinations', 'daily', 0.9],
+  ['/konkan-tour', 'monthly', 0.9],
   ['/bus-routes', 'weekly', 0.9],
   ['/events', 'daily', 0.8],
   ['/gallery', 'weekly', 0.7],
