@@ -40,7 +40,8 @@ export const SOCIAL_PROFILES = [
 /**
  * Who we are, for search engines: the organisation, the website and the app,
  * linked to each other. "Tour Kokan" is how the logo spells it and how many
- * people type it. No rating here: a rating in structured data has to match
+ * people type it; "Tour Konkan" and "TourKonkan" are the region's usual
+ * spelling, which people use for the name too. No rating here: a rating in structured data has to match
  * real reviews, and Google penalises one it cannot verify.
  */
 export const SITE_JSON_LD = {
@@ -50,7 +51,7 @@ export const SITE_JSON_LD = {
       '@type': 'Organization',
       '@id': `${SITE_URL}/#organization`,
       name: SITE_NAME,
-      alternateName: ['Tour Kokan', 'TourKokan'],
+      alternateName: ['Tour Kokan', 'TourKokan', 'Tour Konkan', 'TourKonkan'],
       url: SITE_URL,
       logo: `${SITE_URL}/logo.png`,
       email: 'support@tourkokan.com',
@@ -61,7 +62,7 @@ export const SITE_JSON_LD = {
       '@type': 'WebSite',
       '@id': `${SITE_URL}/#website`,
       name: SITE_NAME,
-      alternateName: ['Tour Kokan', 'TourKokan'],
+      alternateName: ['Tour Kokan', 'TourKokan', 'Tour Konkan', 'TourKonkan'],
       url: SITE_URL,
       inLanguage: ['en-IN', 'mr-IN'],
       publisher: { '@id': `${SITE_URL}/#organization` },
